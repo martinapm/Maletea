@@ -1,0 +1,165 @@
+package com.maletea.controller.user;
+
+import com.maletea.model.Item;
+import com.maletea.model.Trip;
+import com.maletea.util.Photos;
+import com.maletea.util.Session;
+import javafx.fxml.FXML;
+import javafx.scene.control.Button;
+import javafx.scene.control.CheckBox;
+import javafx.scene.control.Label;
+import javafx.scene.control.ProgressBar;
+import javafx.scene.control.TextField;
+import javafx.scene.control.ToggleButton;
+import javafx.scene.layout.HBox;
+import javafx.scene.layout.Priority;
+import javafx.scene.layout.Region;
+import javafx.scene.layout.StackPane;
+import javafx.scene.layout.VBox;
+
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+
+public class PackingListController {
+
+    private static final int MAX_QUANTITY = 99;
+
+    @FXML private StackPane hero;
+    @FXML private Label destinationLabel;
+    @FXML private Label summaryLabel;
+    @FXML private Label progressLabel;
+    @FXML private ProgressBar progressBar;
+    @FXML private VBox categoriesBox;
+    @FXML private CheckBox onlyMissingCheck;
+    @FXML private VBox itemsBox;
+    @FXML private TextField newItemField;
+
+    private final Map<String, ToggleButton> categoryButtons = new LinkedHashMap<>();
+    private String category;
+    private Trip trip;
+
+    @FXML
+    private void initialize() {
+        Photos.round(hero);
+        for (String name : Session.trips().getCategories()) {
+            ToggleButton button = new ToggleButton();
+            button.getStyleClass().setAll("category");
+            button.setOnAction(event -> showCategory(name));
+            categoryButtons.put(name, button);
+            categoriesBox.getChildren().add(button);
+        }
+    }
+
+    public void setTrip(Trip trip) {
+        this.trip = trip;
+        Photos.show(hero, trip.getType());
+        destinationLabel.setText(trip.getDestination());
+        summaryLabel.setText(trip.getSummary());
+        showCategory(categoryButtons.keySet().iterator().next());
+    }
+
+    private void showCategory(String name) {
+        category = name;
+        categoryButtons.forEach((key, button) -> button.setSelected(key.equals(name)));
+        newItemField.setPromptText("Añadir algo a " + name.toLowerCase());
+        refreshItems();
+    }
+
+    private List<Item> itemsOf(String name) {
+        return trip.getItems().stream().filter(item -> item.getCategory().equals(name)).toList();
+    }
+
+    /** Vuelve a pintar los elementos de la categoría elegida. */
+    @FXML
+    private void refreshItems() {
+        itemsBox.getChildren().clear();
+        for (Item item : itemsOf(category)) {
+            if (!onlyMissingCheck.isSelected() || !item.isPacked()) {
+                itemsBox.getChildren().add(createRow(item));
+            }
+        }
+        if (itemsBox.getChildren().isEmpty()) {
+            Label empty = new Label(itemsOf(category).isEmpty()
+                    ? "Aquí todavía no hay nada."
+                    : "No falta nada de esta categoría.");
+            empty.getStyleClass().add("empty");
+            itemsBox.getChildren().add(empty);
+        }
+        refreshProgress();
+    }
+
+    private void refreshProgress() {
+        progressLabel.setText(trip.getProgressText());
+        progressBar.setProgress(trip.getProgress());
+        categoryButtons.forEach((name, button) -> {
+            List<Item> items = itemsOf(name);
+            button.setText(name + "  " + items.stream().filter(Item::isPacked).count() + "/" + items.size());
+        });
+    }
+
+    private HBox createRow(Item item) {
+        CheckBox check = new CheckBox(item.getName());
+        check.setSelected(item.isPacked());
+        check.setOnAction(event -> {
+            item.setPacked(check.isSelected());
+            Session.trips().saveItems(trip);
+            if (onlyMissingCheck.isSelected()) {
+                refreshItems();
+            } else {
+                refreshProgress();
+            }
+        });
+
+        Region space = new Region();
+        HBox.setHgrow(space, Priority.ALWAYS);
+
+        Label quantity = new Label();
+        quantity.textProperty().bind(item.quantityProperty().asString());
+        quantity.getStyleClass().add("quantity");
+        Button less = rowButton("−", "Uno menos de " + item.getName());
+        less.disableProperty().bind(item.quantityProperty().lessThanOrEqualTo(1));
+        less.setOnAction(event -> changeQuantity(item, -1));
+        Button more = rowButton("+", "Uno más de " + item.getName());
+        more.disableProperty().bind(item.quantityProperty().greaterThanOrEqualTo(MAX_QUANTITY));
+        more.setOnAction(event -> changeQuantity(item, 1));
+
+        Button remove = rowButton("Quitar", "Quitar " + item.getName() + " de la lista");
+        remove.getStyleClass().add("remove");
+        remove.setOnAction(event -> {
+            trip.getItems().remove(item);
+            Session.trips().saveItems(trip);
+            refreshItems();
+        });
+
+        HBox row = new HBox(4, check, space, less, quantity, more, remove);
+        row.getStyleClass().add("item-row");
+        return row;
+    }
+
+    private Button rowButton(String text, String accessibleText) {
+        Button button = new Button(text);
+        button.getStyleClass().setAll("row-button");
+        button.setAccessibleText(accessibleText);
+        button.setMinWidth(Region.USE_PREF_SIZE);
+        return button;
+    }
+
+    private void changeQuantity(Item item, int change) {
+        item.setQuantity(item.getQuantity() + change);
+        Session.trips().saveItems(trip);
+    }
+
+    @FXML
+    private void addItem() {
+        String name = newItemField.getText().trim();
+        if (name.isEmpty()) {
+            newItemField.requestFocus();
+            return;
+        }
+        trip.getItems().add(new Item(name, category, 1));
+        Session.trips().saveItems(trip);
+        newItemField.clear();
+        refreshItems();
+    }
+}
