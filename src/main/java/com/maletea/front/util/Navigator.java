@@ -54,6 +54,10 @@ public final class Navigator {
         show("user/templates.fxml");
     }
 
+    public static void showHistory() {
+        show("user/history.fxml");
+    }
+
     public static void showPackingList(Trip trip) {
         PackingListController controller = show("user/packing-list.fxml");
         controller.setTrip(trip);

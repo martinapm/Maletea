@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<ScrollPane styleClass="screen-scroll" fitToWidth="true" maxWidth="Infinity" maxHeight="Infinity" hbarPolicy="NEVER" xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml" fx:controller="com.maletea.front.controller.user.HistoryController">
+    <VBox styleClass="screen">
+        <StackPane fx:id="hero" styleClass="photo-city" minHeight="250" prefHeight="250">
+            <Region styleClass="shade"/>
+            <VBox styleClass="photo-content">
+                <fx:include source="menu.fxml"/>
+                <Region VBox.vgrow="ALWAYS"/>
+                <Label text="Historial" styleClass="destination"/>
+                <Label fx:id="summaryLabel" styleClass="lead"/>
+            </VBox>
+        </StackPane>
+        <VBox styleClass="below" spacing="24">
+            <HBox fx:id="chartsBox" spacing="56">
+                <VBox fx:id="typeBox" spacing="6" prefWidth="100" HBox.hgrow="ALWAYS">
+                    <Label text="Viajes por tipo" styleClass="chart-title"/>
+                </VBox>
+                <VBox fx:id="forgottenBox" spacing="6" prefWidth="100" HBox.hgrow="ALWAYS">
+                    <Label text="Lo que más dejas sin guardar" styleClass="chart-title"/>
+                </VBox>
+            </HBox>
+            <VBox fx:id="tripsBox"/>
+        </VBox>
+    </VBox>
+</ScrollPane>

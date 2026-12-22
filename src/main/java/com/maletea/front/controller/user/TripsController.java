@@ -15,9 +15,10 @@ import javafx.scene.layout.Region;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 
+import java.util.Comparator;
 import java.util.List;
 
-/** El último viaje creado ocupa la foto grande y los demás van debajo, de dos en dos. */
+/** El próximo viaje ocupa la foto grande y los demás van debajo, de dos en dos. */
 public class TripsController {
 
     private static final int COLUMNS = 2;
@@ -32,7 +33,10 @@ public class TripsController {
     @FXML
     private void initialize() {
         Photos.round(hero);
-        List<Trip> trips = Session.trips().getTrips();
+        List<Trip> trips = Session.trips().getTrips().stream()
+                .filter(trip -> !trip.isPast())
+                .sorted(Comparator.comparing(Trip::getDeparture))
+                .toList();
         // Sin viajes se queda el texto de bienvenida que ya trae el FXML.
         if (!trips.isEmpty()) {
             showHero(trips.getFirst());

@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import javafx.scene.control.Button?>
+<?import javafx.scene.control.DatePicker?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.ScrollPane?>
 <?import javafx.scene.control.Spinner?>
@@ -29,7 +30,11 @@
                     <TextField fx:id="destinationField" styleClass="big-field" accessibleText="Destino" onAction="#createTrip"/>
                     <Label fx:id="destinationError" text="Escribe adónde vas." styleClass="error" visible="false" managed="false"/>
                 </VBox>
-                <HBox spacing="32">
+                <HBox spacing="24">
+                    <VBox HBox.hgrow="ALWAYS">
+                        <Label text="Fecha de salida" styleClass="field-label"/>
+                        <DatePicker fx:id="departurePicker" accessibleText="Fecha de salida" editable="false" minWidth="130" prefWidth="140" maxWidth="Infinity"/>
+                    </VBox>
                     <VBox HBox.hgrow="ALWAYS">
                         <Label text="Días fuera" styleClass="field-label"/>
                         <Spinner fx:id="daysSpinner" accessibleText="Días fuera" min="1" max="60" initialValue="3" maxWidth="Infinity"/>
