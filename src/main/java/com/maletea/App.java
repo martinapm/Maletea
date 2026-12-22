@@ -1,20 +1,26 @@
 package com.maletea;
 
+import com.maletea.util.Navigator;
 import javafx.application.Application;
-import javafx.fxml.FXMLLoader;
-import javafx.scene.Scene;
+import javafx.scene.text.Font;
 import javafx.stage.Stage;
-
-import java.io.IOException;
 
 public class App extends Application {
 
     @Override
-    public void start(Stage stage) throws IOException {
-        FXMLLoader loader = new FXMLLoader(App.class.getResource("view/auth/login.fxml"));
-        Scene scene = new Scene(loader.load(), 900, 600);
+    public void start(Stage stage) {
+        loadFonts();
         stage.setTitle("Maletea");
-        stage.setScene(scene);
+        stage.setMinWidth(920);
+        stage.setMinHeight(640);
+        Navigator.init(stage);
+        Navigator.showLogin();
         stage.show();
+    }
+
+    private void loadFonts() {
+        for (String file : new String[]{"InstrumentSans-Regular", "InstrumentSans-Medium", "InstrumentSerif-Italic"}) {
+            Font.loadFont(App.class.getResourceAsStream("fonts/" + file + ".ttf"), 14);
+        }
     }
 }
