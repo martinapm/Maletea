@@ -1,0 +1,22 @@
+# Maven
+target/
+
+# IntelliJ IDEA
+.idea/
+*.iml
+out/
+
+# Base de datos local (se crea al ejecutar)
+*.db
+*.db-journal
+
+# PDFs exportados durante pruebas
+exports/
+
+# Notas locales del proyecto (no se suben nunca)
+README.local.md
+
+# Sistema
+.DS_Store
+Thumbs.db
+desktop.ini
