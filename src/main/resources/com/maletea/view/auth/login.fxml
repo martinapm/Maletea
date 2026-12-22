@@ -30,5 +30,6 @@
         </VBox>
         <Label fx:id="errorLabel" styleClass="error" wrapText="true" visible="false" managed="false"/>
         <Button text="ENTRAR" styleClass="primary" maxWidth="Infinity" onAction="#login"/>
+        <Button text="CREAR CUENTA" styleClass="text-button" onAction="#showRegister"/>
     </VBox>
 </HBox>

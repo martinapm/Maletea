@@ -83,8 +83,9 @@
 .option:selected { -fx-background-color: -m-green; -fx-border-color: -m-green; -fx-text-fill: white; }
 .option:selected:focus-visible { -fx-border-color: -m-ink; -fx-border-width: 2; }
 
-/* Inicio de sesión */
+/* Inicio de sesión y registro */
 .login-form { -fx-padding: 40 40 40 44; -fx-spacing: 24; }
+.register-form { -fx-padding: 16 40 16 44; -fx-spacing: 16; }
 
 /* Mis viajes: fotos pequeñas */
 .tile { -fx-padding: 0; -fx-pref-height: 212; -fx-min-height: 212; -fx-alignment: bottom-left; -fx-cursor: hand; }
