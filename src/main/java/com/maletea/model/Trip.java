@@ -1,20 +1,28 @@
 package com.maletea.model;
 
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 
 public class Trip {
 
+    private static final Locale SPANISH = Locale.of("es");
+    private static final DateTimeFormatter DAY = DateTimeFormatter.ofPattern("d 'de' MMMM", SPANISH);
+    private static final DateTimeFormatter DAY_AND_YEAR = DateTimeFormatter.ofPattern("d 'de' MMMM 'de' yyyy", SPANISH);
+
     private final String destination;
+    private final LocalDate departure;
     private final int days;
     private final int people;
     private final TripType type;
     private final Season season;
     private final List<Item> items = new ArrayList<>();
 
-    public Trip(String destination, int days, int people, TripType type, Season season) {
+    public Trip(String destination, LocalDate departure, int days, int people, TripType type, Season season) {
         this.destination = destination;
+        this.departure = departure;
         this.days = days;
         this.people = people;
         this.type = type;
@@ -23,6 +31,15 @@ public class Trip {
 
     public String getDestination() {
         return destination;
+    }
+
+    public LocalDate getDeparture() {
+        return departure;
+    }
+
+    /** Un viaje ha pasado cuando ya ha terminado su último día. */
+    public boolean isPast() {
+        return departure.plusDays(days - 1).isBefore(LocalDate.now());
     }
 
     public int getDays() {
@@ -45,15 +62,17 @@ public class Trip {
         return items;
     }
 
-    /** Resumen para mostrar bajo el destino: "7 días, 2 personas, verano". */
+    /** Resumen para mostrar bajo el destino: "12 de julio, 7 días, 2 personas". */
     public String getSummary() {
-        return summary(days, people, season);
+        return summary(departure, days, people);
     }
 
-    public static String summary(int days, int people, Season season) {
-        return days + (days == 1 ? " día, " : " días, ")
-                + people + (people == 1 ? " persona, " : " personas, ")
-                + season.getLabel().toLowerCase(Locale.ROOT);
+    public static String summary(LocalDate departure, int days, int people) {
+        // El año solo se escribe si no es el actual.
+        DateTimeFormatter format = departure.getYear() == LocalDate.now().getYear() ? DAY : DAY_AND_YEAR;
+        return departure.format(format) + ", "
+                + days + (days == 1 ? " día, " : " días, ")
+                + people + (people == 1 ? " persona" : " personas");
     }
 
     /** Progreso para mostrar: "9 de 18 guardados". */

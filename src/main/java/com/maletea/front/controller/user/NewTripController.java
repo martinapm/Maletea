@@ -8,6 +8,8 @@ import com.maletea.front.util.Navigator;
 import com.maletea.front.util.Photos;
 import com.maletea.front.util.Session;
 import javafx.fxml.FXML;
+import javafx.scene.control.DateCell;
+import javafx.scene.control.DatePicker;
 import javafx.scene.control.Label;
 import javafx.scene.control.RadioButton;
 import javafx.scene.control.Spinner;
@@ -17,10 +19,13 @@ import javafx.scene.control.ToggleGroup;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.StackPane;
 
+import java.time.LocalDate;
+
 public class NewTripController {
 
     @FXML private TextField destinationField;
     @FXML private Label destinationError;
+    @FXML private DatePicker departurePicker;
     @FXML private Spinner<Integer> daysSpinner;
     @FXML private Spinner<Integer> peopleSpinner;
     @FXML private HBox typeBox;
@@ -30,6 +35,9 @@ public class NewTripController {
     @FXML private Label summaryLabel;
 
     @FXML private Label templateLabel;
+
+    /** Con cuántos días de antelación se propone la salida. */
+    private static final int DEFAULT_DAYS_AHEAD = 7;
 
     /** Plantilla elegida, o null si la lista se genera con las reglas. */
     private Template template;
@@ -46,16 +54,19 @@ public class NewTripController {
             addOption(seasonBox, seasonGroup, season.getLabel(), season);
         }
         typeGroup.selectToggle(typeGroup.getToggles().getFirst());
-        seasonGroup.selectToggle(seasonGroup.getToggles().getFirst());
+        initializeDeparture();
 
         destinationField.textProperty().addListener((obs, before, now) -> {
             showDestinationError(false);
             updatePreview();
         });
+        departurePicker.valueProperty().addListener((obs, before, now) -> {
+            selectSeason(Season.of(now));
+            updatePreview();
+        });
         daysSpinner.valueProperty().addListener((obs, before, now) -> updatePreview());
         peopleSpinner.valueProperty().addListener((obs, before, now) -> updatePreview());
         typeGroup.selectedToggleProperty().addListener((obs, before, now) -> updatePreview());
-        seasonGroup.selectedToggleProperty().addListener((obs, before, now) -> updatePreview());
         updatePreview();
     }
 
@@ -69,6 +80,25 @@ public class NewTripController {
                 typeGroup.selectToggle(toggle);
             }
         }
+    }
+
+    /** Propone una fecha y no deja elegir días que ya han pasado. */
+    private void initializeDeparture() {
+        LocalDate today = LocalDate.now();
+        departurePicker.setValue(today.plusDays(DEFAULT_DAYS_AHEAD));
+        departurePicker.setDayCellFactory(picker -> new DateCell() {
+            @Override
+            public void updateItem(LocalDate date, boolean empty) {
+                super.updateItem(date, empty);
+                setDisable(empty || date.isBefore(today));
+            }
+        });
+        selectSeason(Season.of(departurePicker.getValue()));
+    }
+
+    /** La época sale de la fecha, pero se puede cambiar: en otro país puede ser distinta. */
+    private void selectSeason(Season season) {
+        seasonGroup.selectToggle(seasonGroup.getToggles().get(season.ordinal()));
     }
 
     private void addOption(HBox box, ToggleGroup group, String text, Object value) {
@@ -91,7 +121,7 @@ public class NewTripController {
     private void updatePreview() {
         String destination = destinationField.getText().trim();
         destinationLabel.setText(destination.isEmpty() ? "¿Adónde vas?" : destination);
-        summaryLabel.setText(Trip.summary(daysSpinner.getValue(), peopleSpinner.getValue(), selectedSeason()));
+        summaryLabel.setText(Trip.summary(departurePicker.getValue(), daysSpinner.getValue(), peopleSpinner.getValue()));
         Photos.show(hero, selectedType());
     }
 
@@ -108,8 +138,8 @@ public class NewTripController {
             destinationField.requestFocus();
             return;
         }
-        Trip trip = new Trip(destination, daysSpinner.getValue(), peopleSpinner.getValue(),
-                selectedType(), selectedSeason());
+        Trip trip = new Trip(destination, departurePicker.getValue(), daysSpinner.getValue(),
+                peopleSpinner.getValue(), selectedType(), selectedSeason());
         if (template == null) {
             Session.trips().createTrip(trip);
         } else {

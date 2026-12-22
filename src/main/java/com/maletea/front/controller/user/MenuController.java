@@ -26,6 +26,11 @@ public class MenuController {
     }
 
     @FXML
+    private void showHistory() {
+        Navigator.showHistory();
+    }
+
+    @FXML
     private void newTrip() {
         Navigator.showNewTrip();
     }

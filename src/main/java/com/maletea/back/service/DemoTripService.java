@@ -6,6 +6,7 @@ import com.maletea.model.Template;
 import com.maletea.model.Trip;
 import com.maletea.model.TripType;
 
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -25,11 +26,28 @@ public class DemoTripService implements TripService {
     private final List<Template> templates = new ArrayList<>();
 
     public DemoTripService() {
-        addExample(new Trip("Benasque", 3, 4, TripType.MOUNTAIN, Season.WINTER), 0);
-        addExample(new Trip("Lisboa", 4, 1, TripType.CITY, Season.SPRING), 3);
-        addExample(new Trip("Tenerife", 7, 2, TripType.BEACH, Season.SUMMER), 9);
+        // Viajes terminados, con lo que se quedó sin guardar en cada uno.
+        LocalDate today = LocalDate.now();
+        addPast(trip("Cádiz", today.minusMonths(17), 6, 2, TripType.BEACH), "Protector solar", "Batería externa");
+        addPast(trip("Granada", today.minusMonths(13), 3, 2, TripType.CITY), "Tiritas", "Batería externa");
+        addPast(trip("Picos de Europa", today.minusMonths(8), 4, 3, TripType.MOUNTAIN), "Tiritas", "Chubasquero");
+        addPast(trip("Menorca", today.minusMonths(5), 7, 2, TripType.BEACH), "Batería externa", "Tarjeta sanitaria");
+        addPast(trip("Roma", today.minusMonths(2), 4, 2, TripType.CITY), "Batería externa", "Tiritas");
+
+        addExample(trip("Benasque", today.plusDays(80), 3, 4, TripType.MOUNTAIN), 0);
+        addExample(trip("Lisboa", today.plusDays(45), 4, 1, TripType.CITY), 3);
+        addExample(trip("Tenerife", today.plusDays(12), 7, 2, TripType.BEACH), 9);
         templates.add(new Template("Escapada de playa", TripType.BEACH, trips.get(0).getItems()));
         templates.add(new Template("Fin de semana en la nieve", TripType.MOUNTAIN, trips.get(2).getItems()));
+    }
+
+    private static Trip trip(String destination, LocalDate departure, int days, int people, TripType type) {
+        return new Trip(destination, departure, days, people, type, Season.of(departure));
+    }
+
+    private void addPast(Trip trip, String... forgotten) {
+        createTrip(trip);
+        trip.getItems().forEach(item -> item.setPacked(!List.of(forgotten).contains(item.getName())));
     }
 
     private void addExample(Trip trip, int packed) {

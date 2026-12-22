@@ -11,6 +11,7 @@ public interface TripService {
     /** Categorías disponibles, en el orden en que se muestran. */
     List<String> getCategories();
 
+    /** Todos los viajes, pasados y futuros, en cualquier orden. */
     List<Trip> getTrips();
 
     /** Rellena la lista de equipaje del viaje según sus datos y lo guarda. */

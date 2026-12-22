@@ -6,14 +6,14 @@
 <?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.StackPane?>
 
-<!-- Aquí irá también Historial cuando exista esa pantalla -->
 <StackPane xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml" fx:controller="com.maletea.front.controller.user.MenuController">
     <Label text="maletea" styleClass="logo"/>
     <HBox alignment="CENTER_LEFT" spacing="28" pickOnBounds="false">
         <Button text="MIS VIAJES" styleClass="menu-button" onAction="#showTrips"/>
         <Button text="PLANTILLAS" styleClass="menu-button" onAction="#showTemplates"/>
-        <Button text="NUEVO VIAJE" styleClass="menu-button" onAction="#newTrip"/>
+        <Button text="HISTORIAL" styleClass="menu-button" onAction="#showHistory"/>
         <Region HBox.hgrow="ALWAYS"/>
+        <Button text="NUEVO VIAJE" styleClass="menu-button" onAction="#newTrip"/>
         <Label fx:id="userLabel" styleClass="menu-user"/>
         <Button text="SALIR" styleClass="menu-button" onAction="#logout"/>
     </HBox>
