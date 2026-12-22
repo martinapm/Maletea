@@ -3,6 +3,7 @@ package com.maletea.controller.auth;
 import com.maletea.util.Navigator;
 import com.maletea.util.Photos;
 import com.maletea.util.Session;
+import com.maletea.util.Validation;
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
 import javafx.scene.control.PasswordField;
@@ -24,7 +25,7 @@ public class LoginController {
     @FXML
     private void login() {
         String email = emailField.getText().trim();
-        if (!email.matches("[^@\\s]+@[^@\\s]+\\.[^@\\s]+")) {
+        if (!Validation.isEmail(email)) {
             showError("Escribe un correo válido, por ejemplo ana@correo.es.");
             emailField.requestFocus();
             return;
@@ -38,6 +39,11 @@ public class LoginController {
         // De momento entra cualquier correo con formato válido.
         Session.setUserName(email.substring(0, email.indexOf('@')));
         Navigator.showTrips();
+    }
+
+    @FXML
+    private void showRegister() {
+        Navigator.showRegister();
     }
 
     private void showError(String message) {

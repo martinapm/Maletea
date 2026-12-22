@@ -30,6 +30,10 @@ public final class Navigator {
         show("auth/login.fxml");
     }
 
+    public static void showRegister() {
+        show("auth/register.fxml");
+    }
+
     public static void showTrips() {
         show("user/trips.fxml");
     }
