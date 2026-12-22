@@ -65,6 +65,13 @@
 .primary:hover, .primary:focus-visible { -fx-background-color: -m-green-dark; }
 .primary:focus-visible { -fx-border-color: -m-ink; -fx-border-radius: 44; -fx-border-insets: -3; }
 
+.secondary {
+    -fx-background-color: transparent; -fx-background-radius: 40; -fx-border-color: -m-ink-soft; -fx-border-radius: 40;
+    -fx-text-fill: -m-ink; -fx-font-family: "Instrument Sans Medium"; -fx-font-size: 13px; -fx-padding: 9 22 9 22; -fx-cursor: hand;
+}
+.secondary:hover, .secondary:focus-visible { -fx-background-color: -m-green; -fx-border-color: -m-green; -fx-text-fill: white; }
+.danger { -fx-text-fill: -m-error; }
+
 /* Campos: solo una línea debajo */
 .text-field, .spinner {
     -fx-background-color: transparent; -fx-border-color: transparent transparent -m-ink-soft transparent;
@@ -93,6 +100,10 @@
 .tile:hover .tile-content, .tile:focus-visible .tile-content { -fx-background-color: linear-gradient(to bottom, rgba(20,24,18,0.25) 0%, rgba(20,24,18,0.88) 100%); }
 .tile:focus-visible .underlined { -fx-border-width: 0 0 3 0; }
 .tile-title { -fx-font-family: "Instrument Serif"; -fx-font-style: italic; -fx-font-size: 40px; }
+
+/* Plantillas */
+.template-row { -fx-padding: 14 0 14 0; -fx-border-color: transparent transparent -m-line transparent; }
+.template-name { -fx-font-family: "Instrument Serif"; -fx-font-style: italic; -fx-font-size: 30px; }
 
 /* Lista de equipaje */
 .category { -fx-background-color: transparent; -fx-text-fill: -m-ink-soft; -fx-font-size: 18px; -fx-padding: 0; -fx-cursor: hand; }

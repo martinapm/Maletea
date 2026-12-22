@@ -23,6 +23,7 @@
         </StackPane>
         <HBox styleClass="below" spacing="64">
             <VBox spacing="28" HBox.hgrow="ALWAYS">
+                <Label fx:id="templateLabel" wrapText="true" visible="false" managed="false"/>
                 <VBox>
                     <Label text="Destino" styleClass="field-label"/>
                     <TextField fx:id="destinationField" styleClass="big-field" accessibleText="Destino" onAction="#createTrip"/>

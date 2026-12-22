@@ -1,10 +1,12 @@
 package com.maletea.controller.user;
 
 import com.maletea.model.Item;
+import com.maletea.model.Template;
 import com.maletea.model.Trip;
 import com.maletea.util.Photos;
 import com.maletea.util.Session;
 import javafx.fxml.FXML;
+import javafx.scene.Node;
 import javafx.scene.control.Button;
 import javafx.scene.control.CheckBox;
 import javafx.scene.control.Label;
@@ -34,6 +36,10 @@ public class PackingListController {
     @FXML private CheckBox onlyMissingCheck;
     @FXML private VBox itemsBox;
     @FXML private TextField newItemField;
+    @FXML private Button templateButton;
+    @FXML private VBox templateForm;
+    @FXML private TextField templateField;
+    @FXML private Label templateMessage;
 
     private final Map<String, ToggleButton> categoryButtons = new LinkedHashMap<>();
     private String category;
@@ -148,6 +154,47 @@ public class PackingListController {
     private void changeQuantity(Item item, int change) {
         item.setQuantity(item.getQuantity() + change);
         Session.trips().saveItems(trip);
+    }
+
+    @FXML
+    private void openTemplateForm() {
+        setShown(templateButton, false);
+        setShown(templateMessage, false);
+        setShown(templateForm, true);
+        templateField.setText(trip.getDestination());
+        templateField.requestFocus();
+        templateField.selectAll();
+    }
+
+    @FXML
+    private void saveTemplate() {
+        String name = templateField.getText().trim();
+        if (name.isEmpty()) {
+            showTemplateMessage("Escribe un nombre.", true);
+            return;
+        }
+        if (Session.trips().getTemplates().stream().anyMatch(t -> t.name().equalsIgnoreCase(name))) {
+            showTemplateMessage("Ya tienes una plantilla con ese nombre.", true);
+            return;
+        }
+        Session.trips().saveTemplate(new Template(name, trip.getType(), trip.getItems()));
+        setShown(templateForm, false);
+        setShown(templateButton, true);
+        showTemplateMessage("Guardada en Plantillas.", false);
+    }
+
+    private void showTemplateMessage(String message, boolean error) {
+        templateMessage.setText(message);
+        templateMessage.getStyleClass().remove("error");
+        if (error) {
+            templateMessage.getStyleClass().add("error");
+        }
+        setShown(templateMessage, true);
+    }
+
+    private static void setShown(Node node, boolean shown) {
+        node.setVisible(shown);
+        node.setManaged(shown);
     }
 
     @FXML
