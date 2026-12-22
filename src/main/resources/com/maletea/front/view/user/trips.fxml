@@ -11,7 +11,7 @@
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
 
-<ScrollPane styleClass="screen-scroll" fitToWidth="true" maxWidth="Infinity" maxHeight="Infinity" hbarPolicy="NEVER" xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml" fx:controller="com.maletea.controller.user.TripsController">
+<ScrollPane styleClass="screen-scroll" fitToWidth="true" maxWidth="Infinity" maxHeight="Infinity" hbarPolicy="NEVER" xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml" fx:controller="com.maletea.front.controller.user.TripsController">
     <VBox styleClass="screen">
         <StackPane fx:id="hero" styleClass="photo-beach" minHeight="460" prefHeight="460">
             <Region styleClass="shade"/>

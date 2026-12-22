@@ -1,7 +1,7 @@
-package com.maletea.controller.user;
+package com.maletea.front.controller.user;
 
-import com.maletea.util.Navigator;
-import com.maletea.util.Session;
+import com.maletea.front.util.Navigator;
+import com.maletea.front.util.Session;
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
 

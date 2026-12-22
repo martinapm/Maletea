@@ -1,7 +1,7 @@
-package com.maletea.util;
+package com.maletea.front.util;
 
 import com.maletea.App;
-import com.maletea.controller.user.PackingListController;
+import com.maletea.front.controller.user.PackingListController;
 import com.maletea.model.Trip;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
@@ -22,7 +22,7 @@ public final class Navigator {
 
     public static void init(Stage stage) {
         scene = new Scene(new Pane(), 1080, 720);
-        scene.getStylesheets().add(App.class.getResource("css/maletea.css").toExternalForm());
+        scene.getStylesheets().add(App.class.getResource("front/css/maletea.css").toExternalForm());
         stage.setScene(scene);
     }
 
@@ -54,7 +54,7 @@ public final class Navigator {
     }
 
     public static FXMLLoader loader(String view) {
-        return new FXMLLoader(App.class.getResource("view/" + view));
+        return new FXMLLoader(App.class.getResource("front/view/" + view));
     }
 
     public static Parent load(FXMLLoader loader) {

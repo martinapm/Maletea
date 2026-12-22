@@ -9,7 +9,7 @@
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
 
-<HBox styleClass="screen" xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml" fx:controller="com.maletea.controller.auth.RegisterController">
+<HBox styleClass="screen" xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml" fx:controller="com.maletea.front.controller.auth.RegisterController">
     <StackPane fx:id="photo" styleClass="photo-beach" HBox.hgrow="ALWAYS">
         <Region styleClass="shade"/>
         <VBox styleClass="photo-content">

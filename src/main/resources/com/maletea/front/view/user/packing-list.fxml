@@ -11,7 +11,7 @@
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
 
-<VBox styleClass="screen" xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml" fx:controller="com.maletea.controller.user.PackingListController">
+<VBox styleClass="screen" xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml" fx:controller="com.maletea.front.controller.user.PackingListController">
     <StackPane fx:id="hero" minHeight="250" prefHeight="250">
         <Region styleClass="shade"/>
         <VBox styleClass="photo-content">

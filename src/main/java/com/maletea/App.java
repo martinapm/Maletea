@@ -1,6 +1,6 @@
 package com.maletea;
 
-import com.maletea.util.Navigator;
+import com.maletea.front.util.Navigator;
 import javafx.application.Application;
 import javafx.scene.text.Font;
 import javafx.stage.Stage;
@@ -20,7 +20,7 @@ public class App extends Application {
 
     private void loadFonts() {
         for (String file : new String[]{"InstrumentSans-Regular", "InstrumentSans-Medium", "InstrumentSerif-Italic"}) {
-            Font.loadFont(App.class.getResourceAsStream("fonts/" + file + ".ttf"), 14);
+            Font.loadFont(App.class.getResourceAsStream("front/fonts/" + file + ".ttf"), 14);
         }
     }
 }

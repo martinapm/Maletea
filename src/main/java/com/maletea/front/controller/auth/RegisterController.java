@@ -1,9 +1,9 @@
-package com.maletea.controller.auth;
+package com.maletea.front.controller.auth;
 
-import com.maletea.util.Navigator;
-import com.maletea.util.Photos;
-import com.maletea.util.Session;
-import com.maletea.util.Validation;
+import com.maletea.front.util.Navigator;
+import com.maletea.front.util.Photos;
+import com.maletea.front.util.Session;
+import com.maletea.front.util.Validation;
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
 import javafx.scene.control.PasswordField;

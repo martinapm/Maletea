@@ -1,4 +1,4 @@
-package com.maletea.service;
+package com.maletea.back.service;
 
 import com.maletea.model.Item;
 import com.maletea.model.Season;
