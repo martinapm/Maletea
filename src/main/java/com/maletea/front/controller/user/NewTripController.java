@@ -1,6 +1,7 @@
 package com.maletea.front.controller.user;
 
 import com.maletea.model.Season;
+import com.maletea.model.Template;
 import com.maletea.model.Trip;
 import com.maletea.model.TripType;
 import com.maletea.front.util.Navigator;
@@ -11,6 +12,7 @@ import javafx.scene.control.Label;
 import javafx.scene.control.RadioButton;
 import javafx.scene.control.Spinner;
 import javafx.scene.control.TextField;
+import javafx.scene.control.Toggle;
 import javafx.scene.control.ToggleGroup;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.StackPane;
@@ -27,6 +29,10 @@ public class NewTripController {
     @FXML private Label destinationLabel;
     @FXML private Label summaryLabel;
 
+    @FXML private Label templateLabel;
+
+    /** Plantilla elegida, o null si la lista se genera con las reglas. */
+    private Template template;
     private final ToggleGroup typeGroup = new ToggleGroup();
     private final ToggleGroup seasonGroup = new ToggleGroup();
 
@@ -51,6 +57,18 @@ public class NewTripController {
         typeGroup.selectedToggleProperty().addListener((obs, before, now) -> updatePreview());
         seasonGroup.selectedToggleProperty().addListener((obs, before, now) -> updatePreview());
         updatePreview();
+    }
+
+    public void setTemplate(Template template) {
+        this.template = template;
+        templateLabel.setText("La lista saldrá de tu plantilla «" + template.name() + "».");
+        templateLabel.setVisible(true);
+        templateLabel.setManaged(true);
+        for (Toggle toggle : typeGroup.getToggles()) {
+            if (toggle.getUserData() == template.type()) {
+                typeGroup.selectToggle(toggle);
+            }
+        }
     }
 
     private void addOption(HBox box, ToggleGroup group, String text, Object value) {
@@ -92,7 +110,11 @@ public class NewTripController {
         }
         Trip trip = new Trip(destination, daysSpinner.getValue(), peopleSpinner.getValue(),
                 selectedType(), selectedSeason());
-        Session.trips().createTrip(trip);
+        if (template == null) {
+            Session.trips().createTrip(trip);
+        } else {
+            Session.trips().createTrip(trip, template);
+        }
         Navigator.showPackingList(trip);
     }
 

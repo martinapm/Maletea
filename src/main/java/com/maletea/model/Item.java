@@ -18,6 +18,11 @@ public class Item {
         this.quantity = new SimpleIntegerProperty(quantity);
     }
 
+    /** El mismo elemento sin marcar, para plantillas y viajes nuevos. */
+    public Item copyUnpacked() {
+        return new Item(name, category, getQuantity());
+    }
+
     public String getName() {
         return name;
     }

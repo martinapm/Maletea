@@ -1,7 +1,9 @@
 package com.maletea.front.util;
 
 import com.maletea.App;
+import com.maletea.front.controller.user.NewTripController;
 import com.maletea.front.controller.user.PackingListController;
+import com.maletea.model.Template;
 import com.maletea.model.Trip;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
@@ -40,6 +42,16 @@ public final class Navigator {
 
     public static void showNewTrip() {
         show("user/new-trip.fxml");
+    }
+
+    /** Nuevo viaje que copiará los elementos de una plantilla. */
+    public static void showNewTrip(Template template) {
+        NewTripController controller = show("user/new-trip.fxml");
+        controller.setTemplate(template);
+    }
+
+    public static void showTemplates() {
+        show("user/templates.fxml");
     }
 
     public static void showPackingList(Trip trip) {

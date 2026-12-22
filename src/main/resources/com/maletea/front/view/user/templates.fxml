@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<ScrollPane styleClass="screen-scroll" fitToWidth="true" maxWidth="Infinity" maxHeight="Infinity" hbarPolicy="NEVER" xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml" fx:controller="com.maletea.front.controller.user.TemplatesController">
+    <VBox styleClass="screen">
+        <StackPane fx:id="hero" styleClass="photo-mountain" minHeight="290" prefHeight="290">
+            <Region styleClass="shade"/>
+            <VBox styleClass="photo-content">
+                <fx:include source="menu.fxml"/>
+                <Region VBox.vgrow="ALWAYS"/>
+                <Label text="Plantillas" styleClass="destination"/>
+                <Label text="Tus listas guardadas, para no empezar de cero." styleClass="lead"/>
+            </VBox>
+        </StackPane>
+        <VBox fx:id="templatesBox" styleClass="below"/>
+    </VBox>
+</ScrollPane>

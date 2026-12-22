@@ -1,5 +1,6 @@
 package com.maletea.back.service;
 
+import com.maletea.model.Template;
 import com.maletea.model.Trip;
 
 import java.util.List;
@@ -15,6 +16,15 @@ public interface TripService {
     /** Rellena la lista de equipaje del viaje según sus datos y lo guarda. */
     void createTrip(Trip trip);
 
+    /** Guarda el viaje con los elementos de la plantilla en lugar de aplicar las reglas. */
+    void createTrip(Trip trip, Template template);
+
     /** Guarda los cambios de la lista: elementos marcados, añadidos, editados o quitados. */
     void saveItems(Trip trip);
+
+    List<Template> getTemplates();
+
+    void saveTemplate(Template template);
+
+    void deleteTemplate(Template template);
 }

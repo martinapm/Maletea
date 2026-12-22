@@ -2,6 +2,7 @@ package com.maletea.back.service;
 
 import com.maletea.model.Item;
 import com.maletea.model.Season;
+import com.maletea.model.Template;
 import com.maletea.model.Trip;
 import com.maletea.model.TripType;
 
@@ -21,11 +22,14 @@ public class DemoTripService implements TripService {
     private static final String FIRST_AID = "Botiquín";
 
     private final List<Trip> trips = new ArrayList<>();
+    private final List<Template> templates = new ArrayList<>();
 
     public DemoTripService() {
         addExample(new Trip("Benasque", 3, 4, TripType.MOUNTAIN, Season.WINTER), 0);
         addExample(new Trip("Lisboa", 4, 1, TripType.CITY, Season.SPRING), 3);
         addExample(new Trip("Tenerife", 7, 2, TripType.BEACH, Season.SUMMER), 9);
+        templates.add(new Template("Escapada de playa", TripType.BEACH, trips.get(0).getItems()));
+        templates.add(new Template("Fin de semana en la nieve", TripType.MOUNTAIN, trips.get(2).getItems()));
     }
 
     private void addExample(Trip trip, int packed) {
@@ -85,6 +89,12 @@ public class DemoTripService implements TripService {
         trips.addFirst(trip);
     }
 
+    @Override
+    public void createTrip(Trip trip, Template template) {
+        template.items().forEach(item -> trip.getItems().add(item.copyUnpacked()));
+        trips.addFirst(trip);
+    }
+
     private void add(Trip trip, String name, String category, int quantity) {
         trip.getItems().add(new Item(name, category, quantity));
     }
@@ -92,5 +102,20 @@ public class DemoTripService implements TripService {
     @Override
     public void saveItems(Trip trip) {
         // En memoria no hay nada que guardar.
+    }
+
+    @Override
+    public List<Template> getTemplates() {
+        return templates;
+    }
+
+    @Override
+    public void saveTemplate(Template template) {
+        templates.addFirst(template);
+    }
+
+    @Override
+    public void deleteTemplate(Template template) {
+        templates.remove(template);
     }
 }

@@ -21,6 +21,11 @@ public class MenuController {
     }
 
     @FXML
+    private void showTemplates() {
+        Navigator.showTemplates();
+    }
+
+    @FXML
     private void newTrip() {
         Navigator.showNewTrip();
     }
