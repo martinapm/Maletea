@@ -1,10 +1,10 @@
-package com.maletea.controller.user;
+package com.maletea.front.controller.user;
 
 import com.maletea.model.Item;
 import com.maletea.model.Template;
 import com.maletea.model.Trip;
-import com.maletea.util.Photos;
-import com.maletea.util.Session;
+import com.maletea.front.util.Photos;
+import com.maletea.front.util.Session;
 import javafx.fxml.FXML;
 import javafx.scene.Node;
 import javafx.scene.control.Button;

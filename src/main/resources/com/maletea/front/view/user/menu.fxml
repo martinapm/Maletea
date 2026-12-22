@@ -7,7 +7,7 @@
 <?import javafx.scene.layout.StackPane?>
 
 <!-- Aquí irá también Historial cuando exista esa pantalla -->
-<StackPane xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml" fx:controller="com.maletea.controller.user.MenuController">
+<StackPane xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml" fx:controller="com.maletea.front.controller.user.MenuController">
     <Label text="maletea" styleClass="logo"/>
     <HBox alignment="CENTER_LEFT" spacing="28" pickOnBounds="false">
         <Button text="MIS VIAJES" styleClass="menu-button" onAction="#showTrips"/>

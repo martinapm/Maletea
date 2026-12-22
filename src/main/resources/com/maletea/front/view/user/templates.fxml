@@ -6,7 +6,7 @@
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
 
-<ScrollPane styleClass="screen-scroll" fitToWidth="true" maxWidth="Infinity" maxHeight="Infinity" hbarPolicy="NEVER" xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml" fx:controller="com.maletea.controller.user.TemplatesController">
+<ScrollPane styleClass="screen-scroll" fitToWidth="true" maxWidth="Infinity" maxHeight="Infinity" hbarPolicy="NEVER" xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml" fx:controller="com.maletea.front.controller.user.TemplatesController">
     <VBox styleClass="screen">
         <StackPane fx:id="hero" styleClass="photo-mountain" minHeight="290" prefHeight="290">
             <Region styleClass="shade"/>

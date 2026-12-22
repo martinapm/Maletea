@@ -46,21 +46,26 @@ La idea es que sirva en el día a día y ahorre tiempo y despistes. Desde el pun
 ```
 src/main/java/com/maletea/
 ├── App.java / Launcher.java    # arranque JavaFX (ejecutar Launcher)
-├── controller/                 # controladores FXML (C de MVC)
-│   ├── auth/                   #   login y registro
-│   ├── user/                   #   viajes, lista, plantillas, historial
-│   └── admin/                  #   reglas, categorías, elementos, usuarios
-├── model/                      # entidades (M de MVC): User, Trip, Item, Category, Template...
-├── dao/                        # interfaces DAO
-│   └── sqlite/                 #   implementaciones JDBC sobre SQLite
-├── service/                    # lógica: generación de listas, auth, export PDF, estadísticas
-└── util/                       # conexión BD, sesión, validaciones, navegación entre vistas
+├── front/                      # interfaz
+│   ├── controller/             #   controladores FXML (C de MVC)
+│   │   ├── auth/               #     login y registro
+│   │   ├── user/               #     viajes, lista, plantillas, historial
+│   │   └── admin/              #     reglas, categorías, elementos, usuarios
+│   └── util/                   #   sesión, validaciones, navegación entre vistas
+├── back/                       # lógica y datos
+│   ├── service/                #   lógica: generación de listas, auth, export PDF, estadísticas
+│   └── dao/                    #   interfaces DAO y conexión BD
+│       └── sqlite/             #     implementaciones JDBC sobre SQLite
+└── model/                      # entidades compartidas (M de MVC): User, Trip, Item, Category, Template...
 src/main/resources/com/maletea/
-├── view/{auth,user,admin}/     # FXML (V de MVC), editados con Scene Builder
-├── css/                        # estilos
-├── images/                     # iconos y recursos gráficos
-└── db/                         # schema.sql y datos iniciales (reglas, categorías, admin)
-src/test/java/com/maletea/      # tests JUnit 5 (dao/, service/)
+├── front/
+│   ├── view/{auth,user,admin}/ # FXML (V de MVC), editados con Scene Builder
+│   ├── css/                    # estilos
+│   ├── fonts/                  # tipografías
+│   └── images/                 # fotos y recursos gráficos
+└── back/
+    └── db/                     # schema.sql y datos iniciales (reglas, categorías, admin)
+src/test/java/com/maletea/      # tests JUnit 5 (back/dao/, back/service/)
 docs/                           # memoria técnica y manual de usuario
 ```
 

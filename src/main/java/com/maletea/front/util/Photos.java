@@ -1,4 +1,4 @@
-package com.maletea.util;
+package com.maletea.front.util;
 
 import com.maletea.model.TripType;
 import javafx.scene.layout.Region;

@@ -1,4 +1,4 @@
-package com.maletea.util;
+package com.maletea.front.util;
 
 /** Comprobaciones de los datos que escribe el usuario. */
 public final class Validation {
