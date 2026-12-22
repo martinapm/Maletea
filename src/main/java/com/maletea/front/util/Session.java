@@ -1,7 +1,7 @@
-package com.maletea.util;
+package com.maletea.front.util;
 
-import com.maletea.service.DemoTripService;
-import com.maletea.service.TripService;
+import com.maletea.back.service.DemoTripService;
+import com.maletea.back.service.TripService;
 
 /** Datos compartidos por las pantallas mientras la aplicación está abierta. */
 public final class Session {
