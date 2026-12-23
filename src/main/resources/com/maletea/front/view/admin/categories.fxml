@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox styleClass="screen" xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml" fx:controller="com.maletea.front.controller.admin.CategoriesController">
+    <StackPane fx:id="hero" styleClass="photo-city" minHeight="250" prefHeight="250">
+        <Region styleClass="shade"/>
+        <VBox styleClass="photo-content">
+            <fx:include source="menu.fxml"/>
+            <Region VBox.vgrow="ALWAYS"/>
+            <Label text="Categorías" styleClass="destination"/>
+            <Label text="Los apartados en los que se divide cada lista." styleClass="lead"/>
+        </VBox>
+    </StackPane>
+    <VBox styleClass="below" spacing="14" VBox.vgrow="ALWAYS">
+        <ScrollPane fitToWidth="true" hbarPolicy="NEVER" VBox.vgrow="ALWAYS">
+            <VBox fx:id="categoriesBox"/>
+        </ScrollPane>
+        <Label fx:id="errorLabel" styleClass="error" wrapText="true" minHeight="-Infinity" visible="false" managed="false"/>
+        <HBox styleClass="add-item" alignment="CENTER_LEFT">
+            <TextField fx:id="newCategoryField" promptText="Añadir una categoría" accessibleText="Nombre de la nueva categoría" onAction="#addCategory" HBox.hgrow="ALWAYS"/>
+            <Button text="AÑADIR" styleClass="text-button" minWidth="-Infinity" onAction="#addCategory"/>
+        </HBox>
+    </VBox>
+</VBox>

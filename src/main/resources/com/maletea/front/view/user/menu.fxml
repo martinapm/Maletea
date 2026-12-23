@@ -14,7 +14,8 @@
         <Button text="HISTORIAL" styleClass="menu-button" onAction="#showHistory"/>
         <Region HBox.hgrow="ALWAYS"/>
         <Button text="NUEVO VIAJE" styleClass="menu-button" onAction="#newTrip"/>
-        <Label fx:id="userLabel" styleClass="menu-user"/>
+        <Button fx:id="adminButton" text="ADMINISTRAR" styleClass="menu-button" onAction="#showAdmin"/>
+        <Label fx:id="userLabel" styleClass="menu-user" maxWidth="120"/>
         <Button text="SALIR" styleClass="menu-button" onAction="#logout"/>
     </HBox>
 </StackPane>

@@ -31,7 +31,8 @@ public class RegisterController {
             showError("Escribe tu nombre.", nameField);
             return;
         }
-        if (!Validation.isEmail(emailField.getText().trim())) {
+        String email = emailField.getText().trim();
+        if (!Validation.isEmail(email)) {
             showError("Escribe un correo válido, por ejemplo ana@correo.es.", emailField);
             return;
         }
@@ -44,10 +45,8 @@ public class RegisterController {
             showError("Las contraseñas no coinciden.", repeatField);
             return;
         }
-        // PENDIENTE: guardar la cuenta con el servicio de autenticación y avisar si el correo ya existe.
-        // De momento entra sin guardar nada.
-        Session.setUserName(name);
-        Navigator.showTrips();
+        Session.users().register(name, email, passwordField.getText()).ifPresentOrElse(Session::start,
+                () -> showError("Ya hay una cuenta con ese correo.", emailField));
     }
 
     private void showError(String message, TextField field) {

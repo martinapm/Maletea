@@ -35,10 +35,8 @@ public class LoginController {
             passwordField.requestFocus();
             return;
         }
-        // PENDIENTE: comprobar usuario y contraseña con el servicio de autenticación.
-        // De momento entra cualquier correo con formato válido.
-        Session.setUserName(email.substring(0, email.indexOf('@')));
-        Navigator.showTrips();
+        Session.users().login(email, passwordField.getText()).ifPresentOrElse(Session::start,
+                () -> showError("El correo o la contraseña no son correctos."));
     }
 
     @FXML

@@ -1,8 +1,11 @@
 package com.maletea.front.util;
 
 import com.maletea.App;
+import com.maletea.front.controller.admin.RuleFormController;
+import com.maletea.front.controller.admin.RulesController;
 import com.maletea.front.controller.user.NewTripController;
 import com.maletea.front.controller.user.PackingListController;
+import com.maletea.model.ItemRule;
 import com.maletea.model.Template;
 import com.maletea.model.Trip;
 import javafx.fxml.FXMLLoader;
@@ -61,6 +64,34 @@ public final class Navigator {
     public static void showPackingList(Trip trip) {
         PackingListController controller = show("user/packing-list.fxml");
         controller.setTrip(trip);
+    }
+
+    public static void showRules() {
+        show("admin/rules.fxml");
+    }
+
+    /** Elementos predeterminados, con una categoría ya elegida. */
+    public static void showRules(String category) {
+        RulesController controller = show("admin/rules.fxml");
+        controller.showCategory(category);
+    }
+
+    public static void showNewRule(String category) {
+        RuleFormController controller = show("admin/rule-form.fxml");
+        controller.setCategory(category);
+    }
+
+    public static void showRule(ItemRule rule) {
+        RuleFormController controller = show("admin/rule-form.fxml");
+        controller.setRule(rule);
+    }
+
+    public static void showCategories() {
+        show("admin/categories.fxml");
+    }
+
+    public static void showUsers() {
+        show("admin/users.fxml");
     }
 
     private static <T> T show(String view) {

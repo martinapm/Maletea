@@ -73,23 +73,30 @@
 .danger { -fx-text-fill: -m-error; }
 
 /* Campos: solo una línea debajo */
-.text-field, .spinner, .date-picker {
+.text-field, .spinner, .date-picker, .combo-box {
     -fx-background-color: transparent; -fx-border-color: transparent transparent -m-ink-soft transparent;
     -fx-text-fill: -m-ink; -fx-prompt-text-fill: -m-ink-soft;
 }
 .text-field { -fx-padding: 8 0 8 0; }
-.text-field:focused, .spinner:focused, .date-picker:focused { -fx-border-color: transparent transparent -m-ink transparent; -fx-border-width: 0 0 2 0; }
+.text-field:focused, .spinner:focused, .date-picker:focused, .combo-box:focused { -fx-border-color: transparent transparent -m-ink transparent; -fx-border-width: 0 0 2 0; }
 .big-field { -fx-font-size: 22px; }
 .spinner .text-field, .spinner .text-field:focused, .date-picker .text-field, .date-picker .text-field:focused, .add-item .text-field, .add-item .text-field:focused { -fx-border-color: transparent; -fx-border-width: 0; }
 .date-picker > .arrow-button { -fx-background-color: transparent; -fx-padding: 0 4 0 4; }
 .date-picker > .arrow-button > .arrow { -fx-background-color: -m-ink-soft; }
+.combo-box { -fx-font-size: 17px; }
+.combo-box > .list-cell { -fx-padding: 8 0 8 0; -fx-text-fill: -m-ink; }
+.combo-box > .arrow-button { -fx-background-color: transparent; }
+.combo-box-popup > .list-view { -fx-background-color: white; -fx-border-color: -m-line; }
+.combo-box-popup > .list-view > .virtual-flow > .clipped-container > .sheet > .list-cell { -fx-background-color: white; -fx-text-fill: -m-ink; -fx-padding: 8 14 8 14; }
+.combo-box-popup > .list-view > .virtual-flow > .clipped-container > .sheet > .list-cell:hover { -fx-background-color: -m-cream; }
+.combo-box-popup > .list-view > .virtual-flow > .clipped-container > .sheet > .list-cell:selected { -fx-background-color: -m-green; -fx-text-fill: white; }
 .date-picker-popup { -fx-background-color: white; -fx-border-color: -m-line; }
 .date-picker-popup > .month-year-pane { -fx-background-color: -m-cream; }
 .date-picker-popup > * > .day-cell:selected, .date-picker-popup > * > .selected { -fx-background-color: -m-green; -fx-text-fill: white; }
 .spinner .increment-arrow-button, .spinner .decrement-arrow-button { -fx-background-color: transparent; }
 
-/* Opciones de tipo y época: un RadioButton sin el círculo */
-.option { -fx-text-fill: -m-ink; -fx-border-color: -m-ink-soft; -fx-border-radius: 40; -fx-background-radius: 40; -fx-padding: 8 18 8 18; -fx-label-padding: 0; -fx-cursor: hand; }
+/* Opciones: un RadioButton sin el círculo, o un ToggleButton si se pueden elegir varias */
+.option { -fx-background-color: transparent; -fx-text-fill: -m-ink; -fx-border-color: -m-ink-soft; -fx-border-radius: 40; -fx-background-radius: 40; -fx-padding: 8 18 8 18; -fx-label-padding: 0; -fx-cursor: hand; }
 .option > .radio, .option > .radio > .dot { -fx-padding: 0; -fx-background-color: transparent; }
 .option:hover, .option:focus-visible { -fx-border-color: -m-ink; -fx-border-width: 1.5; }
 .option:selected { -fx-background-color: -m-green; -fx-border-color: -m-green; -fx-text-fill: white; }
