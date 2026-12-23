@@ -47,7 +47,8 @@ class FormControllerTest {
     }
 
     @ParameterizedTest
-    @ValueSource(strings = {"auth/login.fxml", "auth/register.fxml", "admin/categories.fxml", "admin/rule-form.fxml"})
+    @ValueSource(strings = {"auth/login.fxml", "auth/register.fxml", "admin/categories.fxml", "admin/rule-form.fxml",
+            "admin/user-form.fxml"})
     void everyFormInheritsThePhotoAndTheErrorMessage(String view) {
         FXMLLoader loader = Navigator.loader(view);
         Navigator.load(loader);

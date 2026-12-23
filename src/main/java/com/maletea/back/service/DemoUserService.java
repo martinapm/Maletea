@@ -21,15 +21,15 @@ public class DemoUserService implements UserService {
 
     @Override
     public Optional<User> login(String email, String password) {
-        return find(email).or(() -> register(email.substring(0, email.indexOf('@')), email, password));
+        return find(email).or(() -> createUser(email.substring(0, email.indexOf('@')), email, password, Role.USER));
     }
 
     @Override
-    public Optional<User> register(String name, String email, String password) {
+    public Optional<User> createUser(String name, String email, String password, Role role) {
         if (find(email).isPresent()) {
             return Optional.empty();
         }
-        User user = new User(name, email, Role.USER);
+        User user = new User(name, email, role);
         users.add(user);
         return Optional.of(user);
     }
@@ -45,7 +45,12 @@ public class DemoUserService implements UserService {
 
     @Override
     public void changeRole(User user, Role role) {
-        users.set(users.indexOf(user), new User(user.name(), user.email(), role));
+        users.set(users.indexOf(user), new User(user.name(), user.email(), role, user.active()));
+    }
+
+    @Override
+    public void setActive(User user, boolean active) {
+        users.set(users.indexOf(user), new User(user.name(), user.email(), user.role(), active));
     }
 
     @Override
