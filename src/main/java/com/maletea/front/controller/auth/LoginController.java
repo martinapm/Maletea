@@ -1,25 +1,24 @@
 package com.maletea.front.controller.auth;
 
+import com.maletea.front.controller.FormController;
 import com.maletea.front.util.Navigator;
-import com.maletea.front.util.Photos;
 import com.maletea.front.util.Session;
 import com.maletea.front.util.Validation;
 import javafx.fxml.FXML;
-import javafx.scene.control.Label;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
+import javafx.scene.layout.Region;
 import javafx.scene.layout.StackPane;
 
-public class LoginController {
+public class LoginController extends FormController {
 
     @FXML private StackPane photo;
     @FXML private TextField emailField;
     @FXML private PasswordField passwordField;
-    @FXML private Label errorLabel;
 
-    @FXML
-    private void initialize() {
-        Photos.round(photo);
+    @Override
+    protected Region getPhoto() {
+        return photo;
     }
 
     @FXML
@@ -42,11 +41,5 @@ public class LoginController {
     @FXML
     private void showRegister() {
         Navigator.showRegister();
-    }
-
-    private void showError(String message) {
-        errorLabel.setText(message);
-        errorLabel.setVisible(true);
-        errorLabel.setManaged(true);
     }
 }
