@@ -3,6 +3,7 @@ package com.maletea.front.controller.user;
 import com.maletea.model.Item;
 import com.maletea.model.Template;
 import com.maletea.model.Trip;
+import com.maletea.front.util.PdfExporter;
 import com.maletea.front.util.Photos;
 import com.maletea.front.util.Session;
 import javafx.fxml.FXML;
@@ -18,7 +19,11 @@ import javafx.scene.layout.Priority;
 import javafx.scene.layout.Region;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
+import javafx.stage.FileChooser;
 
+import java.io.File;
+import java.io.IOException;
+import java.nio.file.Path;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -39,7 +44,7 @@ public class PackingListController {
     @FXML private Button templateButton;
     @FXML private VBox templateForm;
     @FXML private TextField templateField;
-    @FXML private Label templateMessage;
+    @FXML private Label messageLabel;
 
     private final Map<String, ToggleButton> categoryButtons = new LinkedHashMap<>();
     private String category;
@@ -72,21 +77,17 @@ public class PackingListController {
         refreshItems();
     }
 
-    private List<Item> itemsOf(String name) {
-        return trip.getItems().stream().filter(item -> item.getCategory().equals(name)).toList();
-    }
-
     /** Vuelve a pintar los elementos de la categoría elegida. */
     @FXML
     private void refreshItems() {
         itemsBox.getChildren().clear();
-        for (Item item : itemsOf(category)) {
+        for (Item item : trip.getItemsOf(category)) {
             if (!onlyMissingCheck.isSelected() || !item.isPacked()) {
                 itemsBox.getChildren().add(createRow(item));
             }
         }
         if (itemsBox.getChildren().isEmpty()) {
-            Label empty = new Label(itemsOf(category).isEmpty()
+            Label empty = new Label(trip.getItemsOf(category).isEmpty()
                     ? "Aquí todavía no hay nada."
                     : "No falta nada de esta categoría.");
             empty.getStyleClass().add("empty");
@@ -99,7 +100,7 @@ public class PackingListController {
         progressLabel.setText(trip.getProgressText());
         progressBar.setProgress(trip.getProgress());
         categoryButtons.forEach((name, button) -> {
-            List<Item> items = itemsOf(name);
+            List<Item> items = trip.getItemsOf(name);
             button.setText(name + "  " + items.stream().filter(Item::isPacked).count() + "/" + items.size());
         });
     }
@@ -159,7 +160,7 @@ public class PackingListController {
     @FXML
     private void openTemplateForm() {
         setShown(templateButton, false);
-        setShown(templateMessage, false);
+        setShown(messageLabel, false);
         setShown(templateForm, true);
         templateField.setText(trip.getDestination());
         templateField.requestFocus();
@@ -170,31 +171,52 @@ public class PackingListController {
     private void saveTemplate() {
         String name = templateField.getText().trim();
         if (name.isEmpty()) {
-            showTemplateMessage("Escribe un nombre.", true);
+            showMessage("Escribe un nombre.", true);
             return;
         }
         if (Session.trips().getTemplates().stream().anyMatch(t -> t.name().equalsIgnoreCase(name))) {
-            showTemplateMessage("Ya tienes una plantilla con ese nombre.", true);
+            showMessage("Ya tienes una plantilla con ese nombre.", true);
             return;
         }
         Session.trips().saveTemplate(new Template(name, trip.getType(), trip.getItems()));
         setShown(templateForm, false);
         setShown(templateButton, true);
-        showTemplateMessage("Guardada en Plantillas.", false);
+        showMessage("Guardada en Plantillas.", false);
     }
 
-    private void showTemplateMessage(String message, boolean error) {
-        templateMessage.setText(message);
-        templateMessage.getStyleClass().remove("error");
+    private void showMessage(String message, boolean error) {
+        messageLabel.setText(message);
+        messageLabel.getStyleClass().remove("error");
         if (error) {
-            templateMessage.getStyleClass().add("error");
+            messageLabel.getStyleClass().add("error");
         }
-        setShown(templateMessage, true);
+        setShown(messageLabel, true);
     }
 
     private static void setShown(Node node, boolean shown) {
         node.setVisible(shown);
         node.setManaged(shown);
+    }
+
+    @FXML
+    private void exportPdf() {
+        FileChooser chooser = new FileChooser();
+        chooser.setTitle("Guardar la lista en PDF");
+        chooser.setInitialFileName(PdfExporter.fileName(trip));
+        chooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("PDF", "*.pdf"));
+        File file = chooser.showSaveDialog(hero.getScene().getWindow());
+        if (file != null) {
+            exportPdf(file.toPath());
+        }
+    }
+
+    private void exportPdf(Path file) {
+        try {
+            PdfExporter.export(trip, file);
+            showMessage("PDF guardado.", false);
+        } catch (IOException e) {
+            showMessage("No se ha podido guardar. Si tienes abierto ese PDF, ciérralo y prueba otra vez.", true);
+        }
     }
 
     @FXML
