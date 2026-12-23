@@ -3,6 +3,7 @@ package com.maletea.front.controller.user;
 import com.maletea.model.Item;
 import com.maletea.model.Template;
 import com.maletea.model.Trip;
+import com.maletea.front.util.NameEditor;
 import com.maletea.front.util.PdfExporter;
 import com.maletea.front.util.Photos;
 import com.maletea.front.util.Session;
@@ -131,17 +132,32 @@ public class PackingListController {
         more.disableProperty().bind(item.quantityProperty().greaterThanOrEqualTo(MAX_QUANTITY));
         more.setOnAction(event -> changeQuantity(item, 1));
 
+        HBox row = new HBox(4);
+        Button edit = rowButton("Editar", "Cambiar el nombre de " + item.getName());
+        edit.getStyleClass().add("small");
+        edit.setOnAction(event -> editName(item, row));
+
         Button remove = rowButton("Quitar", "Quitar " + item.getName() + " de la lista");
-        remove.getStyleClass().add("remove");
+        remove.getStyleClass().addAll("small", "remove");
         remove.setOnAction(event -> {
             trip.getItems().remove(item);
             Session.trips().saveItems(trip);
             refreshItems();
         });
 
-        HBox row = new HBox(4, check, space, less, quantity, more, remove);
+        row.getChildren().addAll(check, space, less, quantity, more, edit, remove);
         row.getStyleClass().add("item-row");
         return row;
+    }
+
+    /** Cambia la fila del elemento por un campo para escribir el nombre nuevo. */
+    private void editName(Item item, HBox row) {
+        NameEditor editor = new NameEditor(item.getName(), name -> {
+            item.setName(name);
+            Session.trips().saveItems(trip);
+            refreshItems();
+        }, this::refreshItems);
+        itemsBox.getChildren().set(itemsBox.getChildren().indexOf(row), editor);
     }
 
     private Button rowButton(String text, String accessibleText) {
