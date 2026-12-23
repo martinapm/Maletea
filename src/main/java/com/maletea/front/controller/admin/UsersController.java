@@ -1,6 +1,7 @@
 package com.maletea.front.controller.admin;
 
 import com.maletea.front.util.DeleteButton;
+import com.maletea.front.util.Navigator;
 import com.maletea.front.util.Photos;
 import com.maletea.front.util.Session;
 import com.maletea.model.Role;
@@ -35,7 +36,11 @@ public class UsersController {
     private HBox createRow(User user) {
         Label name = new Label(user.name());
         name.getStyleClass().add("template-name");
-        Label details = new Label(user.email() + ", " + user.role().getLabel().toLowerCase());
+        if (!user.active()) {
+            name.getStyleClass().add("inactive");
+        }
+        Label details = new Label(user.email() + ", " + user.role().getLabel().toLowerCase()
+                + (user.active() ? "" : ". Desactivada"));
         details.getStyleClass().add("field-label");
         VBox texts = new VBox(name, details);
         texts.setMinWidth(0);
@@ -44,13 +49,13 @@ public class UsersController {
         HBox row = new HBox(20, texts);
         row.setAlignment(Pos.CENTER_LEFT);
         row.getStyleClass().add("template-row");
-        // Nadie puede borrarse ni quitarse el rol: así siempre queda al menos un administrador.
+        // Nadie puede borrarse, desactivarse ni quitarse el rol: así siempre queda al menos un administrador.
         if (user.email().equals(Session.getUser().email())) {
             Label you = new Label("Eres tú");
             you.getStyleClass().add("field-label");
             row.getChildren().add(you);
         } else {
-            row.getChildren().addAll(createRoleButton(user), new DeleteButton("la cuenta de " + user.name(), () -> {
+            row.getChildren().addAll(createRoleButton(user), createActiveButton(user), new DeleteButton("la cuenta de " + user.name(), () -> {
                 Session.users().deleteUser(user);
                 refresh();
             }));
@@ -68,5 +73,22 @@ public class UsersController {
             refresh();
         });
         return button;
+    }
+
+    private Button createActiveButton(User user) {
+        Button button = new Button(user.active() ? "DESACTIVAR" : "ACTIVAR");
+        button.getStyleClass().add("text-button");
+        button.setAccessibleText(button.getText().toLowerCase() + " la cuenta de " + user.name());
+        button.setMinWidth(90);
+        button.setOnAction(event -> {
+            Session.users().setActive(user, !user.active());
+            refresh();
+        });
+        return button;
+    }
+
+    @FXML
+    private void newUser() {
+        Navigator.showNewUser();
     }
 }

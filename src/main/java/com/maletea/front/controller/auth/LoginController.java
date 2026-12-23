@@ -4,6 +4,7 @@ import com.maletea.front.controller.FormController;
 import com.maletea.front.util.Navigator;
 import com.maletea.front.util.Session;
 import com.maletea.front.util.Validation;
+import com.maletea.model.User;
 import javafx.fxml.FXML;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
@@ -34,8 +35,16 @@ public class LoginController extends FormController {
             passwordField.requestFocus();
             return;
         }
-        Session.users().login(email, passwordField.getText()).ifPresentOrElse(Session::start,
+        Session.users().login(email, passwordField.getText()).ifPresentOrElse(this::enter,
                 () -> showError("El correo o la contraseña no son correctos."));
+    }
+
+    private void enter(User user) {
+        if (user.active()) {
+            Session.start(user);
+        } else {
+            showError("Esta cuenta está desactivada. Habla con quien administra Maletea.");
+        }
     }
 
     @FXML

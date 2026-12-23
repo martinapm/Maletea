@@ -4,6 +4,7 @@ import com.maletea.front.controller.FormController;
 import com.maletea.front.util.Navigator;
 import com.maletea.front.util.Session;
 import com.maletea.front.util.Validation;
+import com.maletea.model.Role;
 import javafx.fxml.FXML;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
@@ -44,7 +45,7 @@ public class RegisterController extends FormController {
             showError("Las contraseñas no coinciden.", repeatField);
             return;
         }
-        Session.users().register(name, email, passwordField.getText()).ifPresentOrElse(Session::start,
+        Session.users().createUser(name, email, passwordField.getText(), Role.USER).ifPresentOrElse(Session::start,
                 () -> showError("Ya hay una cuenta con ese correo.", emailField));
     }
 

@@ -94,6 +94,10 @@ public final class Navigator {
         show("admin/users.fxml");
     }
 
+    public static void showNewUser() {
+        show("admin/user-form.fxml");
+    }
+
     private static <T> T show(String view) {
         FXMLLoader loader = loader(view);
         scene.setRoot(load(loader));
