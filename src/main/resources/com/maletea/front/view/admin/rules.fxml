@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox styleClass="screen" xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml" fx:controller="com.maletea.front.controller.admin.RulesController">
+    <StackPane fx:id="hero" styleClass="photo-city" minHeight="250" prefHeight="250">
+        <Region styleClass="shade"/>
+        <VBox styleClass="photo-content">
+            <fx:include source="menu.fxml"/>
+            <Region VBox.vgrow="ALWAYS"/>
+            <Label text="Elementos" styleClass="destination"/>
+            <Label text="Lo que se mete en cada lista según el viaje." styleClass="lead"/>
+        </VBox>
+    </StackPane>
+    <HBox styleClass="below" spacing="50" VBox.vgrow="ALWAYS">
+        <ScrollPane fitToWidth="true" hbarPolicy="NEVER" minWidth="230" prefWidth="230">
+            <VBox spacing="26">
+                <VBox fx:id="categoriesBox" spacing="12"/>
+                <Button text="NUEVO ELEMENTO" styleClass="primary" onAction="#newRule"/>
+            </VBox>
+        </ScrollPane>
+        <ScrollPane fitToWidth="true" hbarPolicy="NEVER" HBox.hgrow="ALWAYS">
+            <VBox fx:id="rulesBox"/>
+        </ScrollPane>
+    </HBox>
+</VBox>

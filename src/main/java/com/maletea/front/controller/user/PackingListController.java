@@ -26,8 +26,10 @@ import java.io.File;
 import java.io.IOException;
 import java.nio.file.Path;
 import java.util.LinkedHashMap;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
 public class PackingListController {
 
@@ -54,17 +56,20 @@ public class PackingListController {
     @FXML
     private void initialize() {
         Photos.round(hero);
-        for (String name : Session.trips().getCategories()) {
+    }
+
+    public void setTrip(Trip trip) {
+        this.trip = trip;
+        // También las categorías que el viaje ya usaba, aunque el administrador las haya quitado o cambiado.
+        Set<String> categories = new LinkedHashSet<>(Session.trips().getCategories());
+        categories.addAll(trip.getCategories());
+        for (String name : categories) {
             ToggleButton button = new ToggleButton();
             button.getStyleClass().setAll("category");
             button.setOnAction(event -> showCategory(name));
             categoryButtons.put(name, button);
             categoriesBox.getChildren().add(button);
         }
-    }
-
-    public void setTrip(Trip trip) {
-        this.trip = trip;
         Photos.show(hero, trip.getType());
         destinationLabel.setText(trip.getDestination());
         summaryLabel.setText(trip.getSummary());

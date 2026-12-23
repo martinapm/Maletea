@@ -1,6 +1,7 @@
 package com.maletea.front.controller.user;
 
 import com.maletea.model.Template;
+import com.maletea.front.util.DeleteButton;
 import com.maletea.front.util.Navigator;
 import com.maletea.front.util.Photos;
 import com.maletea.front.util.Session;
@@ -56,35 +57,14 @@ public class TemplatesController {
         use.setMinWidth(Button.USE_PREF_SIZE);
         use.setOnAction(event -> Navigator.showNewTrip(template));
 
-        Button delete = new Button();
-        delete.getStyleClass().add("text-button");
-        delete.setMinWidth(110);
-        askBeforeDeleting(delete, template);
-        delete.focusedProperty().addListener((obs, before, focused) -> {
-            if (!focused) {
-                askBeforeDeleting(delete, template);
-            }
+        Button delete = new DeleteButton("la plantilla " + template.name(), () -> {
+            Session.trips().deleteTemplate(template);
+            refresh();
         });
 
         HBox row = new HBox(20, texts, use, delete);
         row.setAlignment(Pos.CENTER_LEFT);
         row.getStyleClass().add("template-row");
         return row;
-    }
-
-    /** El primer clic pide confirmación en el mismo botón y el segundo borra. Si se va a otro sitio, vuelve a empezar. */
-    private void askBeforeDeleting(Button delete, Template template) {
-        delete.getStyleClass().remove("danger");
-        delete.setText("BORRAR");
-        delete.setAccessibleText("Borrar la plantilla " + template.name());
-        delete.setOnAction(event -> {
-            delete.getStyleClass().add("danger");
-            delete.setText("SÍ, BORRAR");
-            delete.setAccessibleText("Confirmar: borrar la plantilla " + template.name());
-            delete.setOnAction(confirm -> {
-                Session.trips().deleteTemplate(template);
-                refresh();
-            });
-        });
     }
 }
