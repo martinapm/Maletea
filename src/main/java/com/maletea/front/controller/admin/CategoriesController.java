@@ -1,8 +1,8 @@
 package com.maletea.front.controller.admin;
 
+import com.maletea.front.controller.FormController;
 import com.maletea.front.util.DeleteButton;
 import com.maletea.front.util.NameEditor;
-import com.maletea.front.util.Photos;
 import com.maletea.front.util.Session;
 import javafx.fxml.FXML;
 import javafx.geometry.Pos;
@@ -11,19 +11,24 @@ import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
+import javafx.scene.layout.Region;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 
-public class CategoriesController {
+public class CategoriesController extends FormController {
 
     @FXML private StackPane hero;
     @FXML private VBox categoriesBox;
     @FXML private TextField newCategoryField;
-    @FXML private Label errorLabel;
 
-    @FXML
-    private void initialize() {
-        Photos.round(hero);
+    @Override
+    protected Region getPhoto() {
+        return hero;
+    }
+
+    @Override
+    protected void initialize() {
+        super.initialize();
         refresh();
     }
 
@@ -104,11 +109,5 @@ public class CategoriesController {
 
     private static boolean exists(String name) {
         return Session.rules().getCategories().stream().anyMatch(name::equalsIgnoreCase);
-    }
-
-    private void showError(String message) {
-        errorLabel.setText(message);
-        errorLabel.setVisible(!message.isEmpty());
-        errorLabel.setManaged(!message.isEmpty());
     }
 }

@@ -1,7 +1,7 @@
 package com.maletea.front.controller.admin;
 
+import com.maletea.front.controller.FormController;
 import com.maletea.front.util.Navigator;
-import com.maletea.front.util.Photos;
 import com.maletea.front.util.Session;
 import com.maletea.model.ItemRule;
 import com.maletea.model.QuantityMode;
@@ -16,6 +16,7 @@ import javafx.scene.control.TextField;
 import javafx.scene.control.ToggleButton;
 import javafx.scene.control.ToggleGroup;
 import javafx.scene.layout.HBox;
+import javafx.scene.layout.Region;
 import javafx.scene.layout.StackPane;
 
 import java.util.LinkedHashMap;
@@ -24,7 +25,7 @@ import java.util.Set;
 import java.util.stream.Collectors;
 
 /** Crear o editar un elemento predeterminado. */
-public class RuleFormController {
+public class RuleFormController extends FormController {
 
     /** Viaje con el que se enseña un ejemplo de la cantidad. */
     private static final int EXAMPLE_DAYS = 5;
@@ -39,7 +40,6 @@ public class RuleFormController {
     @FXML private HBox modeBox;
     @FXML private HBox typeBox;
     @FXML private HBox seasonBox;
-    @FXML private Label errorLabel;
 
     private final ToggleGroup modeGroup = new ToggleGroup();
     private final Map<TripType, ToggleButton> typeButtons = new LinkedHashMap<>();
@@ -48,9 +48,14 @@ public class RuleFormController {
     /** Elemento que se está editando, o null si es nuevo. */
     private ItemRule rule;
 
-    @FXML
-    private void initialize() {
-        Photos.round(hero);
+    @Override
+    protected Region getPhoto() {
+        return hero;
+    }
+
+    @Override
+    protected void initialize() {
+        super.initialize();
         categoryBox.getItems().setAll(Session.rules().getCategories());
         for (QuantityMode mode : QuantityMode.values()) {
             RadioButton button = new RadioButton(mode.getLabel());
@@ -141,12 +146,6 @@ public class RuleFormController {
             Session.rules().replaceRule(rule, newRule);
         }
         Navigator.showRules(newRule.category());
-    }
-
-    private void showError(String message) {
-        errorLabel.setText(message);
-        errorLabel.setVisible(true);
-        errorLabel.setManaged(true);
     }
 
     @FXML
