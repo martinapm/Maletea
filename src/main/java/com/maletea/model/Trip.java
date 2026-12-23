@@ -62,6 +62,15 @@ public class Trip {
         return items;
     }
 
+    /** Categorías que tienen algún elemento, en el orden de la lista. */
+    public List<String> getCategories() {
+        return items.stream().map(Item::getCategory).distinct().toList();
+    }
+
+    public List<Item> getItemsOf(String category) {
+        return items.stream().filter(item -> item.getCategory().equals(category)).toList();
+    }
+
     /** Resumen para mostrar bajo el destino: "12 de julio, 7 días, 2 personas". */
     public String getSummary() {
         return summary(departure, days, people);

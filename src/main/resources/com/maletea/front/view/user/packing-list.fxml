@@ -34,8 +34,9 @@
             <VBox spacing="22">
                 <VBox fx:id="categoriesBox" spacing="12"/>
                 <CheckBox fx:id="onlyMissingCheck" text="Ver solo lo que falta" onAction="#refreshItems"/>
+                <Button text="EXPORTAR A PDF" styleClass="text-button" onAction="#exportPdf"/>
                 <Button fx:id="templateButton" text="GUARDAR COMO PLANTILLA" styleClass="text-button" onAction="#openTemplateForm"/>
-                <Label fx:id="templateMessage" wrapText="true" maxWidth="220" visible="false" managed="false"/>
+                <Label fx:id="messageLabel" wrapText="true" maxWidth="220" visible="false" managed="false"/>
                 <VBox fx:id="templateForm" spacing="8" maxWidth="220" visible="false" managed="false">
                     <Label text="Nombre de la plantilla" styleClass="field-label"/>
                     <TextField fx:id="templateField" accessibleText="Nombre de la plantilla" onAction="#saveTemplate"/>
