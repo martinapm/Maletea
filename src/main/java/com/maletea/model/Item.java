@@ -6,7 +6,7 @@ import javafx.beans.property.SimpleIntegerProperty;
 /** Un elemento de la lista de equipaje. */
 public class Item {
 
-    private final String name;
+    private String name;
     private final String category;
     /** Propiedad JavaFX para que la cantidad se actualice sola en pantalla. */
     private final IntegerProperty quantity;
@@ -25,6 +25,10 @@ public class Item {
 
     public String getName() {
         return name;
+    }
+
+    public void setName(String name) {
+        this.name = name;
     }
 
     public String getCategory() {
